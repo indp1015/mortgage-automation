@@ -4,51 +4,51 @@
     "source": "Federal Reserve Board via FRED (Federal Reserve Bank of St. Louis)",
     "license": "Public Domain (U.S. Government Work)",
     "attribution": "Source: Board of Governors of the Federal Reserve System via FRED",
-    "fetched_at": "2026-12-01T01:00:26"
+    "fetched_at": "2026-12-19T15:16:24"
   },
   "latest": {
-    "date": "2026-11-23",
-    "value": 7.0
+    "date": "2026-12-14",
+    "value": 7.25
   },
   "recent": [
     {
-      "date": "2026-11-23",
+      "date": "2026-12-14",
+      "value": 7.25
+    },
+    {
+      "date": "2026-12-11",
+      "value": 7.25
+    },
+    {
+      "date": "2026-12-10",
+      "value": 7.25
+    },
+    {
+      "date": "2026-12-09",
       "value": 7.0
     },
     {
-      "date": "2026-11-20",
+      "date": "2026-12-08",
       "value": 7.0
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-07",
       "value": 7.0
     },
     {
-      "date": "2026-11-18",
+      "date": "2026-12-04",
       "value": 7.0
     },
     {
-      "date": "2026-11-17",
+      "date": "2026-12-03",
       "value": 7.0
     },
     {
-      "date": "2026-11-16",
+      "date": "2026-12-02",
       "value": 7.0
     },
     {
-      "date": "2026-11-13",
-      "value": 7.0
-    },
-    {
-      "date": "2026-11-12",
-      "value": 7.0
-    },
-    {
-      "date": "2026-11-11",
-      "value": 7.0
-    },
-    {
-      "date": "2026-11-10",
+      "date": "2026-12-01",
       "value": 7.0
     }
   ]
