@@ -116,6 +116,16 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 }
 .chart-container h2 { margin-top: 0; margin-bottom: 15px; border-bottom: none; font-size: 1.25em; }
 .chart-wrapper { position: relative; height: 380px; width: 100%; }
+/* ── M3: 빌드타임 SVG 차트 ── */
+.bt-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+}
+.bt-chart text {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
 @media (max-width: 600px) {
   .chart-wrapper { height: 280px; }
   .chart-container { padding: 15px; }
