@@ -278,6 +278,8 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .faq[open] summary::after { transform: rotate(90deg); }
 .faq p { margin-top: 12px; margin-bottom: 5px; color: #444; font-size: 0.95em; }
 
+.affordability-narrative { margin: 14px 0 4px; color: #333; }
+
 .notice { background: #fff9e6; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 4px; color: #7f6000; }
 
 /* ═══════════════════════════════════════════
