@@ -116,7 +116,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 }
 .chart-container h2 { margin-top: 0; margin-bottom: 15px; border-bottom: none; font-size: 1.25em; }
 .chart-wrapper { position: relative; height: 380px; width: 100%; }
-/* ── M3: 빌드타임 SVG 차트 ── */
+/* ── M3: Build-time SVG charts ── */
 .bt-chart {
   display: block;
   width: 100%;
@@ -131,7 +131,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   .chart-container { padding: 15px; }
 }
 
-/* ── FHFA 섹션 ── */
+/* ── FHFA sections ── */
 .fhfa-section { margin-top: 2rem; border-top: 2px dashed #e0e0e0; padding-top: 1.5rem; }
 .chart-subtitle { font-size: 0.85rem; color: #666; margin-bottom: 0.8rem; }
 .insight-box {
@@ -181,13 +181,43 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .related-links ul { padding-left: 1.2rem; }
 @media (min-width: 700px) { .post-grid { grid-template-columns: 1fr 1fr; } }
 
-/* ── About 페이지 전용 ── */
+/* ── About page only ── */
 .static-page h3 { margin-top: 1.8rem; margin-bottom: 0.6rem; color: #1a3d5c; font-size: 1.05rem; }
 .static-page .data-table { font-size: 0.9rem; margin: 1.5rem 0; }
 .static-page .data-table th, .static-page .data-table td { padding: 10px 12px; vertical-align: top; }
 .attribution-notice {
   font-size: 0.85rem; color: #666; line-height: 1.6; background: #f9f9f9;
   padding: 15px; border-radius: 6px; border-left: 4px solid #1a3d5c; margin-top: 1.5rem;
+}
+
+/* P1-4: "Data as of" freshness badge in the footer */
+.data-as-of {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(26, 61, 92, 0.15);
+  color: #cfe0f2;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+/* P1-5: dataset download block on the About page */
+.dataset-download {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #1a3d5c;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dataset-download:hover {
+  background: #244f78;
+}
+.dataset-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #666;
 }
 
 /* ── Economic Snapshot ── */
@@ -221,7 +251,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .zip-section .data-table td { padding: 8px 12px; }
 .zip-section .econ-source { display: block; margin-top: 12px; font-size: 0.75em; color: #aaa; font-style: italic; }
 
-/* 데이터 증감 표시 (통합 및 중복 제거) */
+/* Data increase/decrease indicators (consolidated, duplicates removed) */
 .up { color: #c0392b; font-weight: 600; }
 .down { color: #27ae60; font-weight: 600; }
 .key-stats .stat-value.up { color: #c0392b; }
@@ -273,7 +303,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .guide-page li { margin-bottom: 0.5em; }
 .guide-page p { margin-bottom: 1.2em; }
 
-/* 금리 카드 그리드 */
+/* Rate card grid */
 .rate-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 25px 0; }
 .rate-card { background: linear-gradient(135deg, #1a3d5c 0%, #2c5f8a 100%); color: white; padding: 20px; border-radius: 8px; text-align: center; }
 .rate-card-name { font-size: 0.85em; opacity: 0.9; letter-spacing: 0.5px; margin-bottom: 8px; }
@@ -375,7 +405,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
    🆕 SEARCH BAR & HERO SECTION (Housing Site Style)
    ═══════════════════════════════════════════ */
 
-/* 히어로 섹션 (제목, 설명, 검색창 감싸는 영역) - 가운데 정렬 */
+/* Hero section (wraps title, description, search box) - centered */
 .hero-section {
   text-align: center;
   margin-bottom: 30px;
@@ -387,20 +417,20 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 
 .hero-section .lead {
   max-width: 800px;
-  margin: 0 auto 25px auto; /* 텍스트 중앙 정렬 및 하단 여백 */
+  margin: 0 auto 25px auto; /* Center text and add bottom margin */
 }
 
-/* 검색창 래퍼 - 가운데 정렬 */
+/* Search box wrapper - centered */
 .search-wrapper {
   max-width: 700px;
-  margin: 0 auto 30px auto; /* 상하 여백 조정 및 좌우 auto로 중앙 정렬 */
+  margin: 0 auto 30px auto; /* Adjust vertical margins, center horizontally with auto */
 }
 
 .search-box {
   display: flex;
   align-items: center;
   background: #fff;
-  border: 1px solid #b3d4f0; /* 연한 파란색 테두리 */
+  border: 1px solid #b3d4f0; /* Light blue border */
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.02);
   overflow: hidden;
@@ -423,7 +453,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .search-box input::placeholder { color: #999; }
 
 .search-box button {
-  background: #e67e22; /* 주황색 버튼 */
+  background: #e67e22; /* Orange button */
   color: white;
   border: none;
   padding: 10px 24px;
@@ -436,15 +466,15 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 }
 .search-box button:hover { background: #d35400; }
 
-/* 검색창 하단 링크 (Use my location, Popular) */
+/* Search box bottom links (Use my location, Popular) */
 .search-sub-links {
   margin-top: 12px;
   font-size: 0.85rem;
   color: #555;
   display: flex;
-  justify-content: center; /* 하단 링크도 가운데 정렬 */
+  justify-content: center; /* Center bottom links too */
   align-items: center;
-  flex-wrap: wrap; /* 모바일에서 줄바꿈 허용 */
+  flex-wrap: wrap; /* Allow wrapping on mobile */
   gap: 10px;
 }
 
@@ -458,13 +488,13 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #1a3d5c !important; /* 파란색 텍스트 */
+  color: #1a3d5c !important; /* Blue text */
   font-weight: 600;
 }
 
 @media (max-width: 600px) {
   .search-sub-links {
-    flex-direction: column; /* 모바일에서는 세로로 배치 */
+    flex-direction: column; /* Stack vertically on mobile */
     gap: 8px;
   }
 }

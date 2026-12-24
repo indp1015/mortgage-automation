@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 -->
+    <!-- 🆕 Area wrapping the logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Mortgage Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -68,9 +68,9 @@
   </div>
 </header>
 
-<!-- 상단 광고 슬롯 -->
+<!-- Top ad slot -->
 <div class="container ad-slot ad-top">
-  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+  <!-- AdSense ad code insertion point (after approval) -->
 </div>
 
 <main class="container">
@@ -113,7 +113,7 @@
 <p class="notes-source">
   Loan limits: 2026 (FHFA/HUD) ·
   Median home value: Data through 2024 (ACS 5-Year Estimates) ·
-  Last updated 2026-12-24 ·
+  Last updated 2026-12-25 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -145,7 +145,7 @@
   </div>
 </div>
 
-<!-- 2026 Loan Limits 테이블 -->
+<!-- 2026 Loan Limits table -->
 
 <div class="chart-container fhfa-section">
   <h2>📋 2026 Loan Limits by Property Type</h2>
@@ -189,7 +189,7 @@
 </div>
 
 
-<!-- 월 상환액 추정 -->
+<!-- Monthly payment estimate -->
 <div class="chart-container fhfa-section">
   <h2>💰 Monthly Payment Estimate (Median-Priced Home)</h2>
   <p class="chart-subtitle">
@@ -235,7 +235,7 @@
   </p>
 </div>
 
-<!-- M3: 빌드타임 SVG — FHFA HPI 추이 차트 -->
+<!-- M3: Build-time SVG — FHFA HPI trend chart -->
 
 <div class="chart-container fhfa-section">
   <h2>📈 Home Price Trend (FHFA HPI)</h2>
@@ -270,7 +270,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (네트워크 고유 지표) -->
+<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -361,41 +361,19 @@
   </p>
 </div>
 
-<!-- AI 인사이트 (향후 추가) -->
+<!-- AI insight (to be added later) -->
 
 <div class="ai-insight">
   <h2>📝 Mortgage Market Notes</h2>
-  <p>We need to write 280-320 words, professional, analytical, third person, specific numbers, no speculation. Must cover points 1-6. Let's draft about 300 words.
+  <p>The decisive factor for Fayette County buyers is that the median home price of **$293,900 is well below both the FHA 1‑unit limit ($541,287) and the conforming loan ceiling ($832,750), giving borrowers full access to the lowest‑rate, government‑backed programs while still qualifying for conventional financing.  
 
-We have median home value $293,900. FHA 1-unit limit $541,287 covers 184% of median, so yes. Conforming 1-unit limit $832,750 covers 283% of median, also yes. So financing coverage adequate.
+Because the FHA limit covers **184 %** of the median price and the conforming limit covers **283 %**, financing capacity is not a constraint; the real affordability hurdle is the monthly payment burden. At the current 30‑year fixed rate of **7.15 %**, a conventional loan with a 20 % down payment ($235,120 loan) yields a principal‑and‑interest (P&I) payment of **$1,588**, representing **25.1 %** of the median household income ($75,854/12 ≈ $6,321). An FHA loan with a 3.5 % down payment ($283,614 loan) costs **$1,915** P&I, or **30.3 %** of income, pushing the borrower toward the upper edge of the commonly cited 28‑30 % affordability threshold.  
 
-Monthly payment for median-priced home: FHA loan $283,614 loan at 3.5% down 3.5%? Actually FHA 3.5% down, loan = 96.5% of price? Let's compute: 3.5% down = 0.035*293,900 = $10,286.5 down, loan = $283,613.5 approx $283,614. Payment $1,963/month P&I. Conventional 10% down loan $264,510 (80%? Actually 10% down = 0.10*293,900 = $29,390 down, loan = $264,510). Payment $1,831. Conventional 20% down loan $235,120 (20% down = $58,780, loan = $235,120). Payment $1,627.
+For typical buyers, a conventional loan with a 10‑% down payment ($264,510 loan, $1,786 P&I) strikes a balance between lower cash outlay and a manageable income share (≈28 %). FHA financing remains attractive for first‑time or lower‑cash purchasers, but the higher P&I share and mortgage‑insurance premiums increase long‑term cost. VA or USDA loans are not broadly applicable given the county’s non‑rural classification and lack of a designated high‑cost status.  
 
-Median household income $75,854 => monthly income $6,321. FHA payment 31.1% of income, conventional 10% 24.4%? Actually 1,831/6,321 = 28.97%? Let's compute: 1,831 / 6,321 = 0.2898 => 29.0%. 1,627/6,321 = 25.7% (as given). So FHA burden high.
+The minimum cash required to purchase at the median price is **$10,287** (3.5 % FHA) or **$29,390** (10 % conventional). While the FHA down payment is modest, the resulting payment‑to‑income ratio may limit discretionary spending, suggesting many buyers will aim for at least a 10 % down payment to stay comfortably within the 28 % benchmark.  
 
-Down payment required: For median price, minimum down payment for FHA 3.5% = $10,286; for conventional 10% = $29,390; 20% = $58,780. Feasibility: 3.5% may be feasible with assistance; 10% maybe challenging but possible; 20% unlikely for typical buyer.
-
-Rate sensitivity: At 7.40% vs lower rates (e.g., 5%); payment difference: compute approximate. Use formula: payment = P * r(1+r)^n / ((1+r)^n -1). For 30-year 30*12=360 months. At 7.40% monthly rate = 0.074/12 = 0.0061667. Payment factor = 0.0061667*(1+0.0061667)^360 / ((1+0.0061667)^360 -1). Let's approximate using known: At 5% rate, payment for $283,614 is about $1,699 (I recall). At 7.4% it's $1,963, about 15.7% higher. So higher rate reduces affordability.
-
-Recommendation: Given median home price $293,900 and FHA limit covers, FHA is suitable for low down payment buyers; Conventional 10% also viable; VA and USDA not specified but likely not needed; best fit likely FHA or conventional 10% depending on eligibility.
-
-Practical takeaway: Buyers should aim for at least 10% down to keep payment under 30% of income, or consider FHA with lower down payment but be aware of higher payment burden.
-
-Now word count. Let's draft ~300 words.
-
-We need 2-3 paragraphs. Let's write 3 paragraphs.
-
-Check word count. We'll count after drafting.
-
-Draft:
-
-"The FHA 1‑Unit limit of $541,287 and the conforming 1‑Unit limit of $832,750 both exceed the median home value of $293,900, covering 184 % and 283 % of the median price respectively. Consequently, the typical property can be financed with either an FHA loan or a conventional conforming loan without exceeding statutory caps."
-
-"Monthly principal and interest payments for a median‑priced home at the current 7.40 % rate are $1,963 for an FHA loan (3.5 % down, $283,614 loan), $1,831 for a conventional 10 % down loan ($264,510 loan), and $1,627 for a conventional 20 % down loan ($235,120 loan). The FHA payment represents 31.1 % of the median household income of $75,854, while the 20 % down conventional payment is 25.7 % of income, indicating that lower down payments increase the payment‑to‑income ratio."
-
-"Given the price level and loan limits, an FHA loan is likely the most accessible option for first‑time buyers who can meet the
-
-<unk><unk><unk><unk><unk><unk><unk><unk>[ and2 BW4x B (FA2 S  B B B a a club Sc a a I   [  we vA</p>
+Rate sensitivity is stark: a 6 % rate would cut the conventional 20 % P&I to roughly **$1,380**, a 13 % reduction, underscoring that today’s borrowers could refinance for substantial savings if rates retreat. **Practical takeaway:** buyers can secure financing today without hitting loan‑size caps, but securing a 10 %‑plus down payment is essential to keep monthly obligations under the 28 % income threshold and preserve the option to refinance profitably should rates fall.</p>
   <p class="insight-meta">
     Based on FHFA, HUD, and U.S. Census data.
   </p>
@@ -455,7 +433,7 @@ Draft:
   </tbody>
 </table>
 
-<!-- M2: FAQ — 5개 FAQPage (기존 3개 + 신규 2개) + JSON-LD -->
+<!-- M2: FAQ — 5 FAQPage entries (3 existing + 2 new) + JSON-LD -->
 <h2>Frequently Asked Questions</h2>
 
 
@@ -534,7 +512,8 @@ Draft:
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED.</p>
+    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED · ACS 2024 5-Year Estimates ·
+      <span class="data-as-of">Data as of 2026-12-25</span></p>
     <nav>
       <a href="/about.html">About</a> ·
       <a href="/methodology.html">Methodology</a> ·

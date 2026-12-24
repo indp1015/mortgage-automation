@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 -->
+    <!-- 🆕 Area wrapping the logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Mortgage Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -68,22 +68,22 @@
   </div>
 </header>
 
-<!-- 상단 광고 슬롯 -->
+<!-- Top ad slot -->
 <div class="container ad-slot ad-top">
-  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+  <!-- AdSense ad code insertion point (after approval) -->
 </div>
 
 <main class="container">
 
 
-<!-- 🆕 히어로 섹션 시작 -->
+<!-- 🆕 Hero section start -->
 <div class="hero-section">
   <h1>U.S. Mortgage Data, County by County</h1>
   <p class="lead">
     Calculate monthly mortgage payments and explore <strong>2026 loan limits</strong> for all <strong>3134</strong> U.S. counties. Compare FHA, VA, USDA, and conventional loans side-by-side.
   </p>
 
-  <!-- 검색 바 -->
+  <!-- Search bar -->
   <div class="search-wrapper">
     <div class="search-box">
       <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -101,21 +101,21 @@
     </div>
   </div>
 </div>
-<!-- 🆕 히어로 섹션 끝 -->
+<!-- 🆕 Hero section end -->
 
-<!-- 금리 배너 -->
+<!-- Rate banner -->
 
 <div class="rate-banner">
   🏠 <strong>Today's 30-Year Mortgage Rate:</strong>
   <span class="rate-value">7.15%</span>
-  <span class="rate-date">(2026-12-17, source: FRED)</span> <!-- 👈 확인 -->
+  <span class="rate-date">(2026-12-17, source: FRED)</span> <!-- 👈 verify -->
 </div>
 
 
-<!-- 이하 생략 (툴 링크, 설명 텍스트 등) -->
+<!-- Omitted below (tool links, explanatory text, etc.) -->
 <div class="ad-slot ad-in-article"></div>
 
-<!-- 툴 링크 섹션 -->
+<!-- Tool links section -->
 <h2>🔧 Free Mortgage Tools</h2>
 <ul class="ranking-list" style="margin-bottom: 40px;">
   <li><a href="/calculator.html">Mortgage Calculator</a> — Monthly payment, FHA vs conventional, MIP/PMI</li>
@@ -125,7 +125,7 @@
   <li><a href="/heloc/">HELOC &amp; Home Equity</a> — Borrowing power calculator, rate benchmarks, county equity data</li>
 </ul>
 
-<!-- 🔥 텍스트 보강 (Thin Content 해결) -->
+<!-- 🔥 Text enrichment (fixes thin content) -->
 <div class="content-section" style="background: #f9f9f9; padding: 30px; border-radius: 8px; margin-bottom: 40px;">
   <h2>Understanding the 2026 U.S. Mortgage Market</h2>
   <p>Navigating the U.S. housing market requires a clear understanding of how loan limits, interest rates, and local housing values intersect. In 2026, the Federal Housing Finance Agency (FHFA) and the Department of Housing and Urban Development (HUD) have adjusted conforming and FHA loan limits to reflect rising home prices across the country.</p>
@@ -249,7 +249,7 @@
 
 <div class="ad-slot ad-in-article"></div>
 
-<!-- ❓ FAQ 섹션 추가 -->
+<!-- ❓ FAQ section added -->
 <div class="faq-section" style="margin-top: 40px;">
   <h2>Frequently Asked Questions (FAQ)</h2>
   
@@ -269,36 +269,36 @@
   </div>
 </div>
 
-<!-- ⚖️ 하단 면책 조항 (AdSense 승인에 매우 중요) -->
+<!-- ⚖️ Bottom disclaimer (critical for AdSense approval) -->
 <div class="disclaimer-section" style="margin-top: 50px; padding: 20px; background: #f5f5f5; border-radius: 8px; font-size: 13px; color: #666; line-height: 1.6;">
   <p><strong>LEGAL DISCLAIMER:</strong> This website provides estimates for informational purposes only and does not constitute financial, tax, or investment advice. The calculations are based on public data and standardized assumptions. Actual mortgage rates, loan limits, and property tax rates vary based on your specific situation, lender, and location. Always consult with a licensed mortgage professional.</p>
-  <p><strong>DATA SOURCES & ATTRIBUTION:</strong> Mortgage rate data is sourced from the Federal Reserve Bank of St. Louis (FRED). Loan limits are sourced from the Federal Housing Finance Agency (FHFA) and the U.S. Department of Housing and Urban Development (HUD). Home value and income data are based on U.S. Census Bureau ACS 2024 5-Year Estimates, collected on 2026-12-24.</p>
+  <p><strong>DATA SOURCES & ATTRIBUTION:</strong> Mortgage rate data is sourced from the Federal Reserve Bank of St. Louis (FRED). Loan limits are sourced from the Federal Housing Finance Agency (FHFA) and the U.S. Department of Housing and Urban Development (HUD). Home value and income data are based on U.S. Census Bureau ACS 2024 5-Year Estimates, collected on 2026-12-25.</p>
 </div>
 
-<!-- 🔍 검색 및 위치 기능을 위한 JavaScript -->
+<!-- 🔍 JavaScript for search and location features -->
 <script>
-  // 검색 기능 (ZIP, County, State 검색)
+  // Search function (ZIP, County, State search)
   function performSearch() {
     const query = document.getElementById('searchInput').value.trim().toLowerCase();
     if (!query) return;
 
-    // 5자리 숫자(ZIP)인 경우
+    // If the input is a 5-digit number (ZIP)
     if (/^\d{5}$/.test(query)) {
-      // ZIP5 데이터를 기반으로 리다이렉트 (추후 zip 데이터 매핑 필요)
+      // Redirect based on ZIP5 data (ZIP data mapping needed later)
       window.location.href = `/search.html?zip=${query}`;
     } 
-    // 텍스트인 경우 (주 이름 또는 카운티 이름)
+    // If text (state name or county name)
     else {
       window.location.href = `/search.html?q=${encodeURIComponent(query)}`;
     }
   }
 
-  // 엔터키로 검색
+  // Search on Enter key
   document.getElementById('searchInput').addEventListener('keypress', function (e) {
     if (e.key === 'Enter') performSearch();
   });
 
-  // 내 위치 찾기 기능
+  // Find-my-location feature
   function useMyLocation(event) {
     event.preventDefault();
     if (!navigator.geolocation) {
@@ -311,15 +311,15 @@
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
         
-        // 무료 Reverse Geocoding API 사용 (예: BigDataCloud) - 카운티 정보 획득
+        // Use a free reverse geocoding API (e.g., BigDataCloud) to get county info
         fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)
           .then(response => response.json())
           .then(data => {
-            // 예: data.locality (city), data.principalSubdivision (state)
+            // e.g., data.locality (city), data.principalSubdivision (state)
             const state = data.principalSubdivision;
             const city = data.city || data.locality;
             
-            // 상태나 도시 기반으로 검색 페이지로 이동하거나, 가장 가까운 카운티 페이지로 이동
+            // Go to the search page based on state or city, or to the nearest county page
             if (state) {
               window.location.href = `/search.html?q=${encodeURIComponent(city + ' ' + state)}`;
             } else {
@@ -362,7 +362,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED.</p>
+    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED · ACS 2024 5-Year Estimates ·
+      <span class="data-as-of">Data as of 2026-12-25</span></p>
     <nav>
       <a href="/about.html">About</a> ·
       <a href="/methodology.html">Methodology</a> ·

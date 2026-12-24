@@ -1,9 +1,9 @@
 /**
- * 모기지 계산기 - 2026
- * - FHA / VA / USDA / Conventional 지원
- * - 카운티별 자동 한도 적용
- * - MIP / PMI 자동 계산
- * - URL 파라미터: ?state=MI&county=26071&price=109100&rate=7.4&type=fha
+ * Mortgage calculator - 2026
+ * - Supports FHA / VA / USDA / Conventional
+ * - Automatic county loan limit application
+ * - Automatic MIP / PMI calculation
+ * - URL parameters: ?state=MI&county=26071&price=109100&rate=7.4&type=fha
  */
 
 (function() {
@@ -13,7 +13,7 @@
   let stateMap = {};  // {state: [{fips, name, fha, conf}, ...]}
   let propertyTaxData = null;   // 🆕 {fips: [name, state, median_tax, rate]}
 
-  // ─── 초기 로드 ───
+  // ─── Initial load ───
   fetch('/static/counties_limits.json')
     .then(r => r.json())
     .then(data => {
@@ -22,9 +22,9 @@
       populateStateSelect();
       applyUrlParams();
     })
-    .catch(err => console.error('카운티 데이터 로드 실패:', err));
+    .catch(err => console.error('Failed to load county data:', err));
 
-  // 🆕 세율 데이터 로드
+  // 🆕 Load tax rate data
   fetch('/static/counties_tax_rates.json')
     .then(r => r.json())
     .then(data => {
@@ -33,9 +33,9 @@
       const cSel = document.getElementById('countySelect');
       if (cSel && cSel.value) applyCountyTaxRate(cSel.value);
     })
-    .catch(err => console.warn('세율 데이터 로드 실패 (선택):', err));
+    .catch(err => console.warn('Failed to load tax rate data (optional):', err));
 
-  // ─── State Map 구성 (배열 구조 대응) ───
+  // ─── Build state map (handles array structure) ───
   function buildStateMap() {
     for (const [fips, info] of Object.entries(countyData)) {
       const state = info[1];   // ["Moore","TN",541287,832750] → info[1] = "TN"
@@ -49,7 +49,7 @@
         conf: info[3] || 0,
       });
     }
-    // 카운티 이름순 정렬
+    // Sort by county name
     for (const state in stateMap) {
       stateMap[state].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -59,7 +59,7 @@
   function populateStateSelect() {
     const sel = document.getElementById('stateSelect');
     if (!sel) {
-      console.error('[Calculator] stateSelect 요소를 찾을 수 없음');
+      console.error('[Calculator] stateSelect element not found');
       return;
     }
     sel.innerHTML = '<option value="">-- All States --</option>';
@@ -90,7 +90,7 @@
     }
   }
 
-  // ─── URL 파라미터 적용 (핵심) ───
+  // ─── Apply URL parameters (core) ───
   function applyUrlParams() {
     const params = new URLSearchParams(window.location.search);
 
@@ -102,7 +102,7 @@
         stateSel.value = stateParam;
         populateCountySelect(stateParam);
 
-        // 2) County (FIPS 또는 이름으로 매칭)
+        // 2) County (match by FIPS or name)
         const countyParam = params.get('county');
         if (countyParam) {
           const countySel = document.getElementById('countySelect');
@@ -123,7 +123,7 @@
                 }
               }
             }
-            // 🆕 세율 적용 (데이터가 아직 로드 안 됐으면 나중에 자동 재시도)
+            // 🆕 Apply tax rate (auto-retry later if data has not loaded yet)
             if (countySel.value) applyCountyTaxRate(countySel.value);
           }
         }
@@ -159,11 +159,11 @@
       }
     }
 
-    // 6) 계산 실행
+    // 6) Run calculation
     calculate();
   }
 
-  // ─── 이벤트 바인딩 ───
+  // ─── Event bindings ───
   const inputs = [
     'homePrice', 'downPayment', 'downPct', 'loanTerm', 'interestRate',
     'propertyTax', 'homeInsurance', 'hoa', 'loanType', 'stateSelect', 'countySelect'
@@ -177,7 +177,7 @@
     }
   });
 
-  // ─── 입력 처리 ───
+  // ─── Input handling ───
   function handleInput(e) {
     if (e && e.target.id === 'downPct') {
       const price = parseFloat(document.getElementById('homePrice').value) || 0;
@@ -201,12 +201,12 @@
     }
     calculate();
   }
-  // 🆕 카운티 선택 시 세율 자동 반영
+  // 🆕 Auto-apply tax rate on county selection
   function applyCountyTaxRate(fips) {
     if (!propertyTaxData || !fips) return;
     const info = propertyTaxData[fips];
     if (!info || !Array.isArray(info)) return;
-    // 구조: [name, state, median_tax, effective_rate]
+    // Structure: [name, state, median_tax, effective_rate]
     const rate = parseFloat(info[3]);
     if (isNaN(rate) || rate <= 0) return;
     const taxInput = document.getElementById('propertyTax');
@@ -215,13 +215,13 @@
       calculate();
       console.log('[Calculator] Applied tax rate for', fips, ':', rate + '%');
     }
-    // 🆕 stateAbbr은 counties_limits.json(countyData)에서 가져옴 (2자리 약자)
-    //    counties_tax_rates.json의 info[1]은 "Tennessee" 같은 전체 이름이라 부적합
+    // 🆕 stateAbbr comes from counties_limits.json (countyData) — 2-letter code
+    //    info[1] in counties_tax_rates.json is a full name like "Tennessee", unsuitable
     const stateAbbr = (countyData && countyData[fips] && countyData[fips][1]) || '';
     updateCountyLinks(fips, info[0], stateAbbr);
   }
 
-    // 🆕 Property Tax + Insurance 역방향 링크 생성
+    // 🆕 Build property tax + insurance reverse links
   function updateCountyLinks(fips, countyName, stateAbbr) {
     const linkBox = document.getElementById('taxDetailLink');
     if (!linkBox || !fips || !countyName || !stateAbbr) {
@@ -229,7 +229,7 @@
       return;
     }
 
-    // 슬러그 결정: synced 데이터(index 4) 우선, 없으면 이름 기반 생성
+    // Determine slug: prefer synced data (index 4), fall back to name-based generation
     let slug = null;
     if (propertyTaxData && propertyTaxData[fips] && propertyTaxData[fips].length >= 5) {
       slug = propertyTaxData[fips][4];
@@ -240,15 +240,15 @@
         .replace(/\s+/g, '-');
     }
 
-    // 현재 입력된 home price → URL 파라미터로 전달
+    // Current home price input → passed as URL parameter
     const price = parseFloat(document.getElementById('homePrice').value) || 0;
     const qs = `state=${encodeURIComponent(stateAbbr)}`
              + `&county=${encodeURIComponent(fips)}`
              + `&price=${encodeURIComponent(Math.round(price))}`;
 
-    // ✅ property-tax: 계산기 페이지 (county 상세 페이지 아님)
+    // ✅ property-tax: calculator page (not the county detail page)
     const propertyTaxUrl = `https://propertytax.dataindp.com/calculator.html?${qs}`;
-    // ✅ insurance: 카운티 상세 페이지
+    // ✅ insurance: county detail page
     const insuranceUrl = `https://insurance.dataindp.com/counties/${encodeURIComponent(slug)}.html`;
 
     linkBox.innerHTML = `
@@ -272,7 +272,7 @@
     document.getElementById('downPayment').value = Math.round(price * minPct / 100);
   }
 
-  // ─── 계산 (기존과 동일) ───
+  // ─── Calculation (unchanged) ───
   function calculate() {
     const price = parseFloat(document.getElementById('homePrice').value) || 0;
     const dp = parseFloat(document.getElementById('downPayment').value) || 0;
@@ -573,7 +573,7 @@
       });
     }
 
-    // 요약
+    // Summary
     document.getElementById('amortFirstPayment').textContent = fmt(payment);
     document.getElementById('amortLastPayment').textContent = fmt(payment);
     document.getElementById('amortTotalInterest').textContent = fmt(totalInterest);
@@ -586,7 +586,7 @@
     const ctx = document.getElementById('amortChart');
     if (!ctx) return;
 
-    // 연도별 집계
+    // Aggregate by year
     const yearlyData = [];
     let yearAgg = { principal: 0, interest: 0, balance: 0 };
 
@@ -684,7 +684,7 @@
         </tr>
       `;
 
-      // 연도별 집계
+      // Aggregate by year
       const yearly = [];
       let agg = { principal: 0, interest: 0, balance: 0 };
       amortData.forEach((row, idx) => {

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 -->
+    <!-- 🆕 Area wrapping the logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Mortgage Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -68,9 +68,9 @@
   </div>
 </header>
 
-<!-- 상단 광고 슬롯 -->
+<!-- Top ad slot -->
 <div class="container ad-slot ad-top">
-  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+  <!-- AdSense ad code insertion point (after approval) -->
 </div>
 
 <main class="container">
@@ -113,7 +113,7 @@
 <p class="notes-source">
   Loan limits: 2026 (FHFA/HUD) ·
   Median home value: Data through 2024 (ACS 5-Year Estimates) ·
-  Last updated 2026-12-24 ·
+  Last updated 2026-12-25 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -145,7 +145,7 @@
   </div>
 </div>
 
-<!-- 2026 Loan Limits 테이블 -->
+<!-- 2026 Loan Limits table -->
 
 <div class="chart-container fhfa-section">
   <h2>📋 2026 Loan Limits by Property Type</h2>
@@ -189,7 +189,7 @@
 </div>
 
 
-<!-- 월 상환액 추정 -->
+<!-- Monthly payment estimate -->
 <div class="chart-container fhfa-section">
   <h2>💰 Monthly Payment Estimate (Median-Priced Home)</h2>
   <p class="chart-subtitle">
@@ -235,7 +235,7 @@
   </p>
 </div>
 
-<!-- M3: 빌드타임 SVG — FHFA HPI 추이 차트 -->
+<!-- M3: Build-time SVG — FHFA HPI trend chart -->
 
 <div class="chart-container fhfa-section">
   <h2>📈 Home Price Trend (FHFA HPI)</h2>
@@ -270,7 +270,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (네트워크 고유 지표) -->
+<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -361,11 +361,17 @@
   </p>
 </div>
 
-<!-- AI 인사이트 (향후 추가) -->
+<!-- AI insight (to be added later) -->
 
 <div class="ai-insight">
   <h2>📝 Mortgage Market Notes</h2>
-  <p><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk></p>
+  <p>The 30‑year fixed rate of **7.15%** pushes the principal‑and‑interest (P&I) cost of a median‑priced home in Johnson County to **$1,863** for an FHA loan and **$1,544** for a conventional loan with 20 % down—representing **26.3 %** and **21.8 %** of the county’s median household income ($84,859), respectively, and well above the 28 % affordability threshold commonly used by lenders. At this rate, a buyer who can only afford a 10 % down conventional loan sees a P&I payment of **$1,737**, still **23.5 %** of income, underscoring how the current rate compresses purchasing power despite relatively modest home values.
+
+Both FHA and conforming loan limits comfortably exceed the median home price of **$285,900**. The FHA 1‑unit limit of **$541,287** covers **189 %** of the median price, while the conforming limit of **$832,750** covers **291 %**. Consequently, financing limits are not a barrier; the primary constraint is the down‑payment amount. A 3.5 % FHA down payment requires **$10,007** upfront, whereas a conventional loan needs **10 % ($28,590)** or **20 % ($57,180)**. Given the county’s median household income, a 20 % down payment represents **67 %** of annual earnings, making it challenging for many buyers, while the FHA’s 3.5 % requirement is more attainable.
+
+Considering the high owner‑occupancy rate (74.7 %) and strong price growth (5‑year CAGR 16.7 %), the most suitable product for typical purchasers is the **FHA loan**, which offers the lowest down‑payment threshold and a P&I payment that, although still high, remains the most affordable option relative to income. Conventional loans become viable for borrowers with substantial savings or higher incomes, while VA and USDA programs are limited to eligible veterans and rural‑adjacent properties, respectively.
+
+**Practical takeaway:** At today’s 7.15 % rate, even the lowest‑down‑payment FHA option consumes over a quarter of median household income; prospective buyers should prioritize saving for the 3.5 % down payment and budget for a monthly housing cost near **$1,900** to stay within conventional affordability guidelines.</p>
   <p class="insight-meta">
     Based on FHFA, HUD, and U.S. Census data.
   </p>
@@ -425,7 +431,7 @@
   </tbody>
 </table>
 
-<!-- M2: FAQ — 5개 FAQPage (기존 3개 + 신규 2개) + JSON-LD -->
+<!-- M2: FAQ — 5 FAQPage entries (3 existing + 2 new) + JSON-LD -->
 <h2>Frequently Asked Questions</h2>
 
 
@@ -504,7 +510,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED.</p>
+    <p>&copy; 2026 US Mortgage Data. Data sourced from FHFA, HUD, and FRED · ACS 2024 5-Year Estimates ·
+      <span class="data-as-of">Data as of 2026-12-25</span></p>
     <nav>
       <a href="/about.html">About</a> ·
       <a href="/methodology.html">Methodology</a> ·
